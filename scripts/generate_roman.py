@@ -268,7 +268,7 @@ def write_romans_json(entries: list[dict]) -> None:
 
 
 def build_decals(variant: str | None = None) -> int:
-    """src/glyphs_roman の合成SVGを工業デカール化する（generate_decal と同一質感）。
+    """src/glyphs_roman の合成SVGを工業烙印化する（generate_decal と同一質感）。
 
     幅可変版のみ生成する（Misskey 専用。正方形版は作らない — モジュール docstring 参照）。
     """
@@ -308,7 +308,7 @@ def build(font_path: Path = FONT_PATH, variant: str | None = None,
               default=None, help="単一スキームのみ生成（未指定なら全5種）")
 @click.option("--dry-run", is_flag=True, help="ファイルを生成せず対象を表示")
 def main(font_path: str, variant: str | None, dry_run: bool) -> None:
-    """合成ローマ数字（XIII〜XXXIX）をカーニング適用で組版し、工業デカール化します。"""
+    """合成ローマ数字（XIII〜XXXIX）をカーニング適用で組版し、工業烙印化します。"""
     print(f"フォント : {font_path}")
     print(f"出力(SVG): {SRC}")
     print(f"出力(幅可変): {DIST}   … Misskey 専用（Discord は単独24字のみ登録）")

@@ -1,6 +1,6 @@
 """Misskey一括インポート用zipファイルを生成するスクリプト。
 
-姉妹プロジェクト Secvier の ``build_misskey_zip.py`` に倣い、工業デカール5スキームの
+姉妹プロジェクト Secvier の ``build_misskey_zip.py`` に倣い、工業烙印5スキームの
 **幅可変版** PNG（``dist/glyphs_decal/{variant}/*_128.png``）から Misskey 互換の
 meta.json 付き zip アーカイブを作成する。Misskey は非正方形の絵文字をそのまま
 表示できるため、幅可変版（字面本来の比率）を採用する。
@@ -304,7 +304,7 @@ def collect(variant: str | None, size: int) -> list[tuple[Path, str, dict]]:
 
 
 def build_zip(variant: str | None = None, size: int = 128) -> Path | None:
-    """工業デカールPNGから Misskey 一括インポート用 zip を生成する。
+    """工業烙印PNGから Misskey 一括インポート用 zip を生成する。
 
     Args:
         variant: スキームキー（未指定なら全5種）。
@@ -351,7 +351,7 @@ def build_zip(variant: str | None = None, size: int = 128) -> Path | None:
 @click.option("--size", type=int, default=128, show_default=True,
               help="収録するPNGサイズ（高さpx）")
 def main(variant: str | None, size: int) -> None:
-    """工業デカールPNGから Misskey 一括インポート用 zip を生成します。"""
+    """工業烙印PNGから Misskey 一括インポート用 zip を生成します。"""
     build_zip(variant=variant, size=size)
 
 

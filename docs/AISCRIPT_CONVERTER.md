@@ -1,7 +1,7 @@
 # PenchantManufacture 文字列コンバーター
 
 `aiscript/penchant-string-converter.is` は、入力した文字列をこのリポジトリ由来の
-PenchantManufacture 工業デカール絵文字の MFM に変換する Misskey AiScript です。
+PenchantManufacture 工業烙印絵文字の MFM に変換する Misskey AiScript です。
 
 ## 動作環境
 
@@ -50,7 +50,7 @@ PenchantManufacture 工業デカール絵文字の MFM に変換する Misskey A
 
 ## 変換仕様
 
-- 収録文字は対応する工業デカール絵文字のMFM（例: `:uap:`）へ変換します。
+- 収録文字は対応する工業烙印絵文字のMFM（例: `:uap:`）へ変換します。
 - 描画一致で統合された異体字（ギリシャ大文字 `Α` など）も、統合先の絵文字
   （`Α` → `:uap:`）へ変換します。リポジトリの「同形は作らない」方針と同じ扱いです。
 - ローマ数字13～39は、複数のUnicode表現（`ⅩⅢ` / `ⅩⅡⅠ` / `ⅫⅠ` など）を

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """build_previews.py — README 冒頭用のプレビュー画像を生成する。
 
-  docs/previews/hero.png     … 工業デカール全バリアントの横長バナー
+  docs/previews/hero.png     … 工業烙印全バリアントの横長バナー
                                （各行がバリアント名を自身のデカールで綴る）
   docs/previews/glyphset.png … 収録グリフ一覧（Unicodeブロック別・ブロック毎に
                                バリアントを巡回させ、収録範囲と作風を同時に見せる）

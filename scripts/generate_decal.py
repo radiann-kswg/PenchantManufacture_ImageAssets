@@ -1,8 +1,8 @@
-"""工業／スチームパンク「機械デカール」バリアント生成スクリプト.
+"""工業／スチームパンク「機械烙印」バリアント生成スクリプト.
 
 姉妹プロジェクト Secvier の宝石・陶磁バリアント（generate_dualmode.py）とは
 別コンセプトで、PenchantManufacture のグリフに **工業的・スチームパンク・電脳**
-のクロスオーバー質感を与える。ステンシルのブリッジ痕（掠れ）・機械デカール印字・
+のクロスオーバー質感を与える。ステンシルのブリッジ痕（掠れ）・機械烙印の印字・
 彫刻溝に流し込んだ燐光トレースをベクター起点のSDFで合成する。
 
 対象は **フォントグリフのみ**。ダイス・トランプ・麻雀牌などの遊戯アイコンは
@@ -83,7 +83,7 @@ CROP_MARGIN = W_HALO + 3  # クロップ余白（ハロー＋αを切り落と�
 
 
 class Scheme(NamedTuple):
-    """工業デカールの仕上げ定義（RGBは全て 0-255）。"""
+    """工業烙印の仕上げ定義（RGBは全て 0-255）。"""
 
     label: str                      # 和名ラベル
     finish: str                     # "stencil" | "circuit"
@@ -230,7 +230,7 @@ def stripe_field(shape: tuple[int, int] = (WORK, WORK), period: int = 58) -> np.
 
 @lru_cache(maxsize=None)
 def _trace_fields(shape: tuple[int, int] = (WORK, WORK)) -> tuple[np.ndarray, np.ndarray]:
-    """機械デカール共通の回路トレース（core=芯線, glow=滲み）を返す。
+    """機械烙印共通の回路トレース（core=芯線, glow=滲み）を返す。
 
     全グリフ共通のグリッド状トレース。ボディ被覆でマスクするため、
     実際にはストロークと交差した箇所だけが「彫刻溝の発光」として現れる。
@@ -297,7 +297,7 @@ def frame_box(svg_path: Path) -> tuple[int, int, int, int]:
 # レンダリング
 # ────────────────────────────────────────────────────────────────
 def render(mask: np.ndarray, s: Scheme, seed: int) -> Image.Image:
-    """1グリフを指定スキームの工業デカールとして透過RGBAで描画する。
+    """1グリフを指定スキームの工業烙印として透過RGBAで描画する。
 
     キャンバス形状はマスクに従う（通常グリフは WORK×WORK、合成ローマ数字は横長）。
     """
@@ -488,7 +488,7 @@ def dedupe_renders(square: bool = True) -> dict[str, list[str]]:
 
 def build(variant: str | None = None, limit: int | None = None, square: bool = True,
           dedupe: bool = True) -> int:
-    """全スキーム（または指定スキーム）で src/glyphs を工業デカール化する。
+    """全スキーム（または指定スキーム）で src/glyphs を工業烙印化する。
 
     幅可変版（Misskey 向け）を dist/glyphs_decal/{variant}/ に、正方形版（Discord 向け）を
     dist/glyphs_decal_square/{variant}/ に出力する。
@@ -538,7 +538,7 @@ def build(variant: str | None = None, limit: int | None = None, square: bool = T
               help="先頭Nグリフのみ処理（試写用）")
 @click.option("--no-square", is_flag=True, help="正方形版（Discord向け）を生成しない")
 def main(variant: str | None, limit: int | None, no_square: bool) -> None:
-    """PenchantManufacture グリフを工業デカール4スキームで生成します。"""
+    """PenchantManufacture グリフを工業烙印4スキームで生成します。"""
     print(f"入力    : {SRC}")
     print(f"出力(幅可変): {DIST}   … Misskey 向け")
     print(f"出力(正方形): {DIST_SQUARE if not no_square else '（生成しない）'}   … Discord 向け")

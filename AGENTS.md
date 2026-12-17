@@ -27,7 +27,7 @@ PenchantManufacture リポジトリ固有指示の **唯一の正（SSOT）** �
 拡張計画（[docs/GLYPH_EXTENSION_PLAN.md]）の収録判断を貫く原則。新カテゴリの
 提案・取捨選択・保留判断はすべてこの基準に照らして行うこと。
 
-1. **工業デカールとしての実用性** — 型番・仕様・単位・図面注記・数式・論理式など、
+1. **工業烙印としての実用性** — 型番・仕様・単位・図面注記・数式・論理式など、
    技術コミュニケーションをカスタム絵文字で「組版」するための文字体系。
    装飾ではなく短縮入力の実装であり、チャットで実際に打てる・検索できることが価値。
 2. **文字（字形）であること** — 収録対象は文字であって図形ではない。
@@ -373,7 +373,7 @@ SNS カスタム絵文字（Discord・Misskey）向けには同一画像の重�
 
 ## Misskey 文字列コンバーター（`aiscript/`）
 
-`aiscript/penchant-string-converter.is` は、任意の文字列を登録済み工業デカール絵文字の
+`aiscript/penchant-string-converter.is` は、任意の文字列を登録済み工業烙印絵文字の
 MFM へ変換する AiScript 1.2.1 ツール（Misskey Play / AiScript App / Scratchpad 用）。
 導入手順と変換仕様は [docs/AISCRIPT_CONVERTER.md] を参照。
 
@@ -435,8 +435,8 @@ PenchantManufacture_ImageAssets/
 │   └── glyphs_roman/           ← 合成ローマ数字 SVGソース 54点（横長 viewBox、generate_roman.py 出力）
 ├── dist/
 │   ├── glyphs/                 ← グリフ透過PNG（72px / 512px、装飾なし、export_png.py 出力）
-│   ├── glyphs_decal/{variant}/       ← 工業デカール 幅可変PNG（Misskey向け・マスター）
-│   ├── glyphs_decal_square/{variant}/ ← 工業デカール 正方形PNG（Discord向け）
+│   ├── glyphs_decal/{variant}/       ← 工業烙印 幅可変PNG（Misskey向け・マスター）
+│   ├── glyphs_decal_square/{variant}/ ← 工業烙印 正方形PNG（Discord向け）
 │   │                               variant = sumi（既定）/ rust / hazard / patina / nickel
 │   ├── glyphs_roman/{variant}/        ← 合成ローマ数字 幅可変PNG（Misskey専用・正方形版なし）
 │   └── glyphs_spacer/                ← スペーサ 完全透過PNG（バリアント非依存・Misskey専用）
@@ -446,7 +446,7 @@ PenchantManufacture_ImageAssets/
 │   ├── inspect_font.py         ← グリフ検査 → docs/glyph_map.txt
 │   ├── extract_glyphs.py       ← フォントアウトライン → src/glyphs/ SVG（重複排除＋制作途中グリフ除外）
 │   ├── export_png.py           ← SVG → PNG変換（dist/glyphs, svg2png/）
-│   ├── generate_decal.py       ← 工業デカール生成（幅可変＋正方形、描画一致統合）
+│   ├── generate_decal.py       ← 工業烙印生成（幅可変＋正方形、描画一致統合）
 │   ├── generate_roman.py       ← 合成ローマ数字（13〜39）専用ビルド（カーニング適用組版）
 │   ├── generate_spacers.py     ← スペーサ透過PNG生成（バリアント非依存、Pillowのみ）
 │   ├── generate_aiscript.py    ← aiscript/*.is の対応表を再生成（収録字・命名様式のSSOTから）
@@ -464,7 +464,7 @@ PenchantManufacture_ImageAssets/
 │   ├── EMOJI_TECHCODE_SPEC.md   ← 絵文字 命名様式（確定）
 │   ├── GLYPH_EXTENSION_PLAN.md  ← 追加グリフ計画（§0 スコープ／§6 実装フェーズが正）
 │   ├── DIACRITIC_EXTENSION_PLAN.md ← アクセント記号 収録計画・配置帯規格
-│   ├── DECAL_VARIANTS.md        ← 工業デカール バリアント仕様
+│   ├── DECAL_VARIANTS.md        ← 工業烙印 バリアント仕様
 │   └── AISCRIPT_CONVERTER.md    ← 文字列コンバーター 導入手順・変換仕様
 ├── _original-fonts/            ← 原本（読み取り専用、.gitignore対象）
 ├── _exported-dist/             ← エクスポートzip格納（.gitignore対象）
@@ -535,7 +535,7 @@ PenchantManufacture.otf
   │         ├─ dist/glyphs/{stem}_72.png / {stem}_512.png
   │         └─ svg2png/glyphs/{stem}.png
   │
-  ├─ [工業デカール生成＋描画一致統合] scripts/generate_decal.py
+  ├─ [工業烙印生成＋描画一致統合] scripts/generate_decal.py
   │         ├─ dist/glyphs_decal/{variant}/{stem}_{512,128}.png        （幅可変・Misskey）
   │         ├─ dist/glyphs_decal_square/{variant}/{stem}_{512,128}.png （正方形・Discord）
   │         └─ docs/glyph_render_merges.json（描画一致グリフ 統合表）
@@ -569,7 +569,7 @@ python scripts/extract_glyphs.py --dry-run   # 抽出対象の確認（生成な
 python scripts/extract_glyphs.py         # グリフSVG抽出（重複排除＋制作途中グリフ除外）
 python scripts/extract_glyphs.py --include-pending  # 制作途中グリフ（キリル）も抽出
 python scripts/export_png.py             # src/glyphs/*.svg → dist/glyphs/, svg2png/
-python scripts/generate_decal.py         # 工業デカール（幅可変＋正方形）＋描画一致統合
+python scripts/generate_decal.py         # 工業烙印（幅可変＋正方形）＋描画一致統合
 python scripts/generate_decal.py -v rust # 単一スキームのみ（統合はスキップ）
 python scripts/generate_roman.py         # 合成ローマ数字 13〜39（カーニング適用組版＋デカール）
 python scripts/generate_spacers.py       # スペーサ透過PNG（decal の後に実行）
